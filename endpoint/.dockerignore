@@ -3,7 +3,10 @@
 !Dockerfile
 !README.md
 !ontop/
-!ontop/faostat.r2rml.ttl
+!ontop/faostat.r2rml.ttl.in
+!ontop/namespaces.sh
+!ontop/expand.sh
+!ontop/start.sh
 !ontop/faostat.properties
 !ontop/faostat-constraints.lst
 !ontop/faostat-lenses.json

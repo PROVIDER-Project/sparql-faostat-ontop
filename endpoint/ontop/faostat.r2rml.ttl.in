@@ -1,8 +1,11 @@
+@prefix o: <${NS_GLOBAL_O}> .
+@prefix r: <${NS_GLOBAL_R}> .
+@prefix faostatr: <${NS_FAOSTAT_R}> .
 # R2RML mapping for the FAOSTAT QCL 2025 snapshot in DuckDB.
 # Code lists are deduplicated during loading; observation keys are in the lens.
 # Column literals have explicit RDF datatypes; metadata is mapped from SELECT 1.
 @prefix rr: <http://www.w3.org/ns/r2rml#> .
-@prefix ex: <https://example.org/faostat/vocab/> .
+@prefix faostato: <${NS_FAOSTAT_O}> .
 @prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#> .
 @prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
@@ -14,197 +17,197 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 
-<https://example.org/faostat/mapping/observations> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/observations> a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "faostat_observations" ] ;
-    rr:subjectMap [ rr:template "https://example.org/faostat/observation/QCL/{OBSERVATION_LOCAL_NAME}" ; rr:termType rr:IRI ] ;
+    rr:subjectMap [ rr:template "${NS_FAOSTAT_R}observation/QCL/{OBSERVATION_LOCAL_NAME}" ; rr:termType rr:IRI ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:Observation ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:dataSet ; rr:objectMap [ rr:constant <https://example.org/faostat/dataset/QCL> ] ] ;
-    rr:predicateObjectMap [ rr:predicate sdmx-dimension:refArea ; rr:objectMap [ rr:template "https://example.org/faostat/area/{AREA_CODE_LEXICAL}" ; rr:termType rr:IRI ] ] ;
-    rr:predicateObjectMap [ rr:predicate ex:item ; rr:objectMap [ rr:template "https://example.org/faostat/item/{ITEM_CODE_LEXICAL}" ; rr:termType rr:IRI ] ] ;
-    rr:predicateObjectMap [ rr:predicate ex:element ; rr:objectMap [ rr:template "https://example.org/faostat/element/{ELEMENT_CODE_LEXICAL}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:dataSet ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}dataset/QCL> ] ] ;
+    rr:predicateObjectMap [ rr:predicate sdmx-dimension:refArea ; rr:objectMap [ rr:template "${NS_FAOSTAT_R}area/{AREA_CODE_LEXICAL}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate faostato:item ; rr:objectMap [ rr:template "${NS_FAOSTAT_R}item/{ITEM_CODE_LEXICAL}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate faostato:element ; rr:objectMap [ rr:template "${NS_FAOSTAT_R}element/{ELEMENT_CODE_LEXICAL}" ; rr:termType rr:IRI ] ] ;
     rr:predicateObjectMap [ rr:predicate sdmx-dimension:refPeriod ; rr:objectMap [ rr:column "YEAR_LEXICAL" ; rr:termType rr:Literal ; rr:datatype xsd:gYear ] ] ;
     rr:predicateObjectMap [ rr:predicate sdmx-measure:obsValue ; rr:objectMap [ rr:column "OBS_VALUE_LEXICAL" ; rr:termType rr:Literal ; rr:datatype xsd:double ] ] ;
-    rr:predicateObjectMap [ rr:predicate sdmx-attribute:unitMeasure ; rr:objectMap [ rr:template "https://example.org/faostat/unit/{UNIT}" ; rr:termType rr:IRI ] ] ;
-    rr:predicateObjectMap [ rr:predicate ex:flag ; rr:objectMap [ rr:template "https://example.org/faostat/flag/{FLAG}" ; rr:termType rr:IRI ] ] ;
-    rr:predicateObjectMap [ rr:predicate ex:note ; rr:objectMap [ rr:column "NOTE" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
+    rr:predicateObjectMap [ rr:predicate sdmx-attribute:unitMeasure ; rr:objectMap [ rr:template "${NS_FAOSTAT_R}unit/{UNIT}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate faostato:flag ; rr:objectMap [ rr:template "${NS_FAOSTAT_R}flag/{FLAG}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate faostato:note ; rr:objectMap [ rr:column "NOTE" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
 
 
-<https://example.org/faostat/mapping/dataset> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/dataset> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/dataset/QCL> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}dataset/QCL> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:DataSet ] ] ;
     rr:predicateObjectMap [ rr:predicate dct:identifier ; rr:objectMap [ rr:constant "QCL-2025" ] ] ;
     rr:predicateObjectMap [ rr:predicate dct:title ; rr:objectMap [ rr:constant "FAOSTAT - Production: Crops and livestock products (2025 snapshot)" ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:structure ; rr:objectMap [ rr:constant <https://example.org/faostat/structure/QCL> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:structure ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}structure/QCL> ] ] ;
     rr:predicateObjectMap [ rr:predicate dct:publisher ; rr:objectMap [ rr:constant <https://www.fao.org/> ] ] ;
     rr:predicateObjectMap [ rr:predicate dct:source ; rr:objectMap [ rr:constant <https://www.fao.org/faostat/en/#data/QCL> ] ] ;
     rr:predicateObjectMap [ rr:predicate dct:license ; rr:objectMap [ rr:constant <https://creativecommons.org/licenses/by/4.0/> ] ] ;
     rr:predicateObjectMap [ rr:predicate dct:bibliographicCitation ; rr:objectMap [ rr:constant "FAO. 2025. FAOSTAT: Production: Crops and livestock products. [Accessed on 10 October 2026]. https://www.fao.org/faostat/en/#data/QCL. Licence: CC-BY-4.0." ] ] .
 
 
-<https://example.org/faostat/mapping/area-codes> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/area-codes> a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "faostat_area" ] ;
-    rr:subjectMap [ rr:template "https://example.org/faostat/area/{AREA_CODE}" ; rr:termType rr:IRI ] ;
+    rr:subjectMap [ rr:template "${NS_FAOSTAT_R}area/{AREA_CODE}" ; rr:termType rr:IRI ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/area> ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/area> ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:notation ; rr:objectMap [ rr:column "AREA_CODE" ; rr:termType rr:Literal ; rr:datatype xsd:integer ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:prefLabel ; rr:objectMap [ rr:column "AREA" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] ;
-    rr:predicateObjectMap [ rr:predicate ex:m49Code ; rr:objectMap [ rr:column "M49_CODE" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
+    rr:predicateObjectMap [ rr:predicate faostato:m49Code ; rr:objectMap [ rr:column "M49_CODE" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
 
 
 # Shared country IRIs match TiVA. Descriptive country triples belong to the
 # separate country dataset; membership is for discovery, not value allocation.
-<https://example.org/faostat/mapping/area-countries> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/area-countries> a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "faostat_area_country" ] ;
-    rr:subjectMap [ rr:template "https://example.org/faostat/area/{AREA_CODE}" ; rr:termType rr:IRI ] ;
-    rr:predicateObjectMap [ rr:predicate ex:hasCountry ; rr:objectMap [ rr:template "https://example.org/country/{COUNTRY_CODE}" ; rr:termType rr:IRI ] ] .
+    rr:subjectMap [ rr:template "${NS_FAOSTAT_R}area/{AREA_CODE}" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [ rr:predicate o:hasCountry ; rr:objectMap [ rr:template "${NS_GLOBAL_R}country/{COUNTRY_CODE}" ; rr:termType rr:IRI ] ] .
 
 
-<https://example.org/faostat/mapping/area-scheme> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/area-scheme> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/scheme/area> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}scheme/area> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:ConceptScheme ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:constant "FAOSTAT area codes" ] ] .
 
 
-<https://example.org/faostat/mapping/item-codes> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/item-codes> a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "faostat_item" ] ;
-    rr:subjectMap [ rr:template "https://example.org/faostat/item/{ITEM_CODE}" ; rr:termType rr:IRI ] ;
+    rr:subjectMap [ rr:template "${NS_FAOSTAT_R}item/{ITEM_CODE}" ; rr:termType rr:IRI ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/item> ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/item> ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:notation ; rr:objectMap [ rr:column "ITEM_CODE" ; rr:termType rr:Literal ; rr:datatype xsd:integer ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:prefLabel ; rr:objectMap [ rr:column "ITEM" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] ;
-    rr:predicateObjectMap [ rr:predicate ex:cpcCode ; rr:objectMap [ rr:column "CPC_CODE" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
+    rr:predicateObjectMap [ rr:predicate faostato:cpcCode ; rr:objectMap [ rr:column "CPC_CODE" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
 
 
-<https://example.org/faostat/mapping/item-scheme> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/item-scheme> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/scheme/item> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}scheme/item> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:ConceptScheme ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:constant "FAOSTAT item codes" ] ] .
 
 
-<https://example.org/faostat/mapping/element-codes> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/element-codes> a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "faostat_element" ] ;
-    rr:subjectMap [ rr:template "https://example.org/faostat/element/{ELEMENT_CODE}" ; rr:termType rr:IRI ] ;
+    rr:subjectMap [ rr:template "${NS_FAOSTAT_R}element/{ELEMENT_CODE}" ; rr:termType rr:IRI ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/element> ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/element> ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:notation ; rr:objectMap [ rr:column "ELEMENT_CODE" ; rr:termType rr:Literal ; rr:datatype xsd:integer ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:prefLabel ; rr:objectMap [ rr:column "ELEMENT" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
 
 
-<https://example.org/faostat/mapping/element-scheme> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/element-scheme> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/scheme/element> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}scheme/element> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:ConceptScheme ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:constant "FAOSTAT element codes" ] ] .
 
 
-<https://example.org/faostat/mapping/unit-codes> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/unit-codes> a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "faostat_unit" ] ;
-    rr:subjectMap [ rr:template "https://example.org/faostat/unit/{UNIT}" ; rr:termType rr:IRI ] ;
+    rr:subjectMap [ rr:template "${NS_FAOSTAT_R}unit/{UNIT}" ; rr:termType rr:IRI ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/unit> ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/unit> ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:notation ; rr:objectMap [ rr:column "UNIT" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:prefLabel ; rr:objectMap [ rr:column "UNIT" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
 
 
-<https://example.org/faostat/mapping/unit-scheme> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/unit-scheme> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/scheme/unit> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}scheme/unit> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:ConceptScheme ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:constant "FAOSTAT unit codes" ] ] .
 
 
-<https://example.org/faostat/mapping/flag-codes> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/flag-codes> a rr:TriplesMap ;
     rr:logicalTable [ rr:tableName "faostat_flag" ] ;
-    rr:subjectMap [ rr:template "https://example.org/faostat/flag/{FLAG}" ; rr:termType rr:IRI ] ;
+    rr:subjectMap [ rr:template "${NS_FAOSTAT_R}flag/{FLAG}" ; rr:termType rr:IRI ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/flag> ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:inScheme ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/flag> ] ] ;
     rr:predicateObjectMap [ rr:predicate skos:notation ; rr:objectMap [ rr:column "FLAG" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] .
 
 
-<https://example.org/faostat/mapping/flag-scheme> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/flag-scheme> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/scheme/flag> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}scheme/flag> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant skos:ConceptScheme ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rr:constant "FAOSTAT flag codes" ] ] .
 
 
-<https://example.org/faostat/mapping/structure> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/structure> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/structure/QCL> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}structure/QCL> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:DataStructureDefinition ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/area> ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/item> ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/element> ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/period> ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/value> ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/unit> ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/flag> ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <https://example.org/faostat/component/note> ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/area> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/item> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/element> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/period> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/value> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/unit> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/flag> ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:component ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}component/note> ] ] .
 
 
-<https://example.org/faostat/mapping/area-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/area-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/area> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/area> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:dimension ; rr:objectMap [ rr:constant sdmx-dimension:refArea ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:order ; rr:objectMap [ rr:constant 1 ] ] .
 
 
-<https://example.org/faostat/mapping/area-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/area-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
     rr:subjectMap [ rr:constant sdmx-dimension:refArea ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:DimensionProperty ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/area> ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/area> ] ] .
 
 
-<https://example.org/faostat/mapping/item-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/item-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/item> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/item> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:dimension ; rr:objectMap [ rr:constant ex:item ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:dimension ; rr:objectMap [ rr:constant faostato:item ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:order ; rr:objectMap [ rr:constant 2 ] ] .
 
 
-<https://example.org/faostat/mapping/item-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/item-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant ex:item ] ;
+    rr:subjectMap [ rr:constant faostato:item ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:DimensionProperty ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/item> ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/item> ] ] .
 
 
-<https://example.org/faostat/mapping/element-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/element-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/element> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/element> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:dimension ; rr:objectMap [ rr:constant ex:element ] ] ;
+    rr:predicateObjectMap [ rr:predicate qb:dimension ; rr:objectMap [ rr:constant faostato:element ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:order ; rr:objectMap [ rr:constant 3 ] ] .
 
 
-<https://example.org/faostat/mapping/element-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/element-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant ex:element ] ;
+    rr:subjectMap [ rr:constant faostato:element ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:DimensionProperty ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/element> ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/element> ] ] .
 
 
-<https://example.org/faostat/mapping/period-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/period-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/period> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/period> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:dimension ; rr:objectMap [ rr:constant sdmx-dimension:refPeriod ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:order ; rr:objectMap [ rr:constant 4 ] ] .
 
 
-<https://example.org/faostat/mapping/period-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/period-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
     rr:subjectMap [ rr:constant sdmx-dimension:refPeriod ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
@@ -212,14 +215,14 @@
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant xsd:gYear ] ] .
 
 
-<https://example.org/faostat/mapping/value-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/value-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/value> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/value> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:measure ; rr:objectMap [ rr:constant sdmx-measure:obsValue ] ] .
 
 
-<https://example.org/faostat/mapping/value-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/value-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
     rr:subjectMap [ rr:constant sdmx-measure:obsValue ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
@@ -227,49 +230,49 @@
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant xsd:double ] ] .
 
 
-<https://example.org/faostat/mapping/unit-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/unit-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/unit> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/unit> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:attribute ; rr:objectMap [ rr:constant sdmx-attribute:unitMeasure ] ] ;
     rr:predicateObjectMap [ rr:predicate qb:componentRequired ; rr:objectMap [ rr:constant true ] ] .
 
 
-<https://example.org/faostat/mapping/unit-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/unit-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
     rr:subjectMap [ rr:constant sdmx-attribute:unitMeasure ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:AttributeProperty ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/unit> ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/unit> ] ] .
 
 
-<https://example.org/faostat/mapping/flag-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/flag-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/flag> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/flag> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:attribute ; rr:objectMap [ rr:constant ex:flag ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:attribute ; rr:objectMap [ rr:constant faostato:flag ] ] .
 
 
-<https://example.org/faostat/mapping/flag-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/flag-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant ex:flag ] ;
+    rr:subjectMap [ rr:constant faostato:flag ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:AttributeProperty ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant skos:Concept ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <https://example.org/faostat/scheme/flag> ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:codeList ; rr:objectMap [ rr:constant <${NS_FAOSTAT_R}scheme/flag> ] ] .
 
 
-<https://example.org/faostat/mapping/note-component> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/note-component> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant <https://example.org/faostat/component/note> ] ;
+    rr:subjectMap [ rr:constant <${NS_FAOSTAT_R}component/note> ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:ComponentSpecification ] ] ;
-    rr:predicateObjectMap [ rr:predicate qb:attribute ; rr:objectMap [ rr:constant ex:note ] ] .
+    rr:predicateObjectMap [ rr:predicate qb:attribute ; rr:objectMap [ rr:constant faostato:note ] ] .
 
 
-<https://example.org/faostat/mapping/note-property> a rr:TriplesMap ;
+<${NS_FAOSTAT_R}mapping/note-property> a rr:TriplesMap ;
     rr:logicalTable [ rr:sqlQuery "SELECT 1 AS singleton" ] ;
-    rr:subjectMap [ rr:constant ex:note ] ;
+    rr:subjectMap [ rr:constant faostato:note ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant rdf:Property ] ] ;
     rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rr:constant qb:AttributeProperty ] ] ;
     rr:predicateObjectMap [ rr:predicate rdfs:range ; rr:objectMap [ rr:constant xsd:string ] ] .

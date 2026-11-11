@@ -29,18 +29,25 @@ COPY --chown=ontop:ontop target/artifacts/duckdb_jdbc.jar.sha1 /opt/ontop/input/
 FROM endpoint-base AS endpoint
 ARG ENDPOINT_VERSION
 
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gettext-base \
+    && rm -rf /var/lib/apt/lists/*
+USER ontop
+
 COPY --chown=ontop:ontop LICENSE LICENSING.md /opt/ontop/licenses/
 COPY --chown=ontop:ontop third-party/ /opt/ontop/licenses/third-party/
 
-COPY --chown=ontop:ontop ontop/faostat.r2rml.ttl ontop/faostat.properties ontop/faostat-constraints.lst ontop/faostat-lenses.json /opt/ontop/input/
+COPY --chown=ontop:ontop ontop/faostat.r2rml.ttl.in ontop/namespaces.sh ontop/expand.sh ontop/start.sh ontop/faostat.properties ontop/faostat-constraints.lst ontop/faostat-lenses.json /opt/ontop/input/
 COPY --chown=ontop:ontop README.md ontop/faostat-geographic-definitions.meta.md /opt/ontop/input/
 
-ENV ONTOP_MAPPING_FILE=/opt/ontop/input/faostat.r2rml.ttl \
+ENV ONTOP_MAPPING_FILE=/tmp/provider-faostat.r2rml.ttl \
     ONTOP_PROPERTIES_FILE=/opt/ontop/input/faostat.properties \
     ONTOP_CONSTRAINT_FILE=/opt/ontop/input/faostat-constraints.lst \
     ONTOP_LENSES_FILE=/opt/ontop/input/faostat-lenses.json \
     ONTOP_LOG_LEVEL=debug
-# Inherit Ontop's unprivileged user, entrypoint, port and healthcheck.
+# Expand namespace defaults/overrides, then delegate to Ontop's entrypoint.
+ENTRYPOINT ["/bin/sh", "/opt/ontop/input/start.sh"]
 
 ARG FAOSTAT_VERSION
 ARG DUCKDB_JDBC_VERSION

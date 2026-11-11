@@ -57,16 +57,16 @@ class EndpointImageTests(unittest.TestCase):
         self.assertEqual(int(rows[0]['n']['value']), 4114755)
 
     def test_country_link_count(self):
-        rows = self.query('SELECT (COUNT(*) AS ?n) WHERE { ?area <https://example.org/faostat/vocab/hasCountry> ?country }')
+        rows = self.query('SELECT (COUNT(*) AS ?n) WHERE { ?area <https://schema.projekt-provider.de/global#hasCountry> ?country }')
         self.assertEqual(int(rows[0]['n']['value']), 1222)
 
     def test_fixed_observation_and_literal_types(self):
         rows = self.query('''SELECT ?value ?year ?unit ?flag WHERE {
-          <https://example.org/faostat/observation/QCL/2-221-5312-1961>
+          <https://data.projekt-provider.de/faostat/observation/QCL/2-221-5312-1961>
             <http://purl.org/linked-data/sdmx/2009/measure#obsValue> ?value ;
             <http://purl.org/linked-data/sdmx/2009/dimension#refPeriod> ?year ;
             <http://purl.org/linked-data/sdmx/2009/attribute#unitMeasure> ?unit ;
-            <https://example.org/faostat/vocab/flag> ?flag .
+            <https://schema.projekt-provider.de/faostat#flag> ?flag .
         }''')
         self.assertEqual(len(rows), 1)
         row = rows[0]
@@ -74,13 +74,13 @@ class EndpointImageTests(unittest.TestCase):
         self.assertEqual(row['value']['datatype'], 'http://www.w3.org/2001/XMLSchema#double')
         self.assertEqual(row['year']['value'], '1961')
         self.assertEqual(row['year']['datatype'], 'http://www.w3.org/2001/XMLSchema#gYear')
-        self.assertEqual(row['unit']['value'], 'https://example.org/faostat/unit/ha')
-        self.assertEqual(row['flag']['value'], 'https://example.org/faostat/flag/A')
+        self.assertEqual(row['unit']['value'], 'https://data.projekt-provider.de/faostat/unit/ha')
+        self.assertEqual(row['flag']['value'], 'https://data.projekt-provider.de/faostat/flag/A')
 
     def test_leading_zero_codes(self):
         rows = self.query('''SELECT ?m49 ?cpc WHERE {
-          <https://example.org/faostat/area/2> <https://example.org/faostat/vocab/m49Code> ?m49 .
-          <https://example.org/faostat/item/221> <https://example.org/faostat/vocab/cpcCode> ?cpc .
+          <https://data.projekt-provider.de/faostat/area/2> <https://schema.projekt-provider.de/faostat#m49Code> ?m49 .
+          <https://data.projekt-provider.de/faostat/item/221> <https://schema.projekt-provider.de/faostat#cpcCode> ?cpc .
         }''')
         self.assertEqual(rows[0]['m49']['value'], '004')
         self.assertEqual(rows[0]['cpc']['value'], '01371')
