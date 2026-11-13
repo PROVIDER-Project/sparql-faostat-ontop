@@ -93,6 +93,10 @@ has no local manifest digest, this best-effort check is skipped with a message.
 This is exact-manifest detection, not a comparison of equivalent filesystem
 contents; changed labels or build attestations can produce different digests.
 
+For an intentional replacement, use `make publish FORCE=true`. This allows
+existing tags and manifest digests, with a warning; build failures and registry
+errors still stop publication. The default is `FORCE=false`.
+
 `build` freely replaces the local image and performs neither registry check.
 Authenticate with a GitHub token that can write packages and choose public package visibility if
 anonymous pulls are needed. See [GitHub's registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
