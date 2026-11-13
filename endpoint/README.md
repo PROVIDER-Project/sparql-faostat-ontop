@@ -111,6 +111,12 @@ JDBC, mappings and configuration. Ontop runs as a non-root user; DuckDB is
 read-only and spill files use `/tmp/duckdb`. Allow about 859 MiB for the expanded
 database, plus runtime and build cache.
 
+Database and JDBC files use BuildKit's `COPY --link` with numeric ownership
+(`999:999`, Ontop's user/group), so updating the runtime base can reuse those
+layers. File timestamps are normalized during resolution/extraction. An initial
+migration can still upload new layers; subsequent pushes to the same repository
+reuse matching blobs already present there.
+
 Maven downloads live in `.cache/maven/repository`; staged files live in
 `target/artifacts`. Docker manages image layers and its build cache separately.
 Cleaning the database project removes its publication folder, but leaves the
