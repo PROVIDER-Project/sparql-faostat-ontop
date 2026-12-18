@@ -49,7 +49,7 @@ mvn -P local -DskipGenerateData=true deploy
 
 Do not combine this with `clean`, which removes the required archive.
 The current coordinates are
-`org.aksw.data.faostat:faostat-qcl-2025-duckdb:duckdb.zst:0.0.1`
+`org.aksw.data.faostat:faostat-qcl-2025-duckdb:duckdb.zst:0.0.2`
 (type `duckdb.zst`, no classifier). Database publication does not build or deploy
 the endpoint.
 
@@ -98,7 +98,7 @@ Resolve the JDBC driver, then run the fixture and script checks:
 
 ```sh
 mvn org.apache.maven.plugins:maven-dependency-plugin:3.11.0:copy \
-  -Dartifact=org.duckdb:duckdb_jdbc:1.5.6.0 \
+  -Dartifact=org.duckdb:duckdb_jdbc:2.0.1.0 \
   -DoutputDirectory=target/test-dependencies
 python3 -m unittest discover -s tests -v
 ```

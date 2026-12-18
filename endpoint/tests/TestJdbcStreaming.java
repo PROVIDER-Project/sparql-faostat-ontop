@@ -10,8 +10,12 @@ import java.util.Properties;
 
 /** A later SQL error distinguishes lazy prefix reads from full materialization. */
 public class TestJdbcStreaming {
+    // The planted error must sit beyond the driver's streaming buffer window, or a lazy
+    // prefix read still evaluates it while filling the first buffer. DuckDB >= 2.0 defaults
+    // streaming_buffer_size to 10 MiB (~1.3M BIGINT rows; 1.x used ~976 KiB), so row 5M is
+    // safely past any current default yet still inside range(10000000) for the negative control.
     private static final String QUERY =
-        "SELECT CASE WHEN i >= 1000000 THEN error('past-prefix') ELSE i END " +
+        "SELECT CASE WHEN i >= 5000000 THEN error('past-prefix') ELSE i END " +
         "FROM range(10000000) r(i)";
 
     private static void readPrefix(String url, Properties properties) throws Exception {

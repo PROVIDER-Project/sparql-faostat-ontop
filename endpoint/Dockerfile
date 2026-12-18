@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
 # Artifacts are resolved by `make resolve` before Docker packaging.
-ARG ENDPOINT_VERSION=0.0.1
-ARG FAOSTAT_VERSION=0.0.1
-ARG DUCKDB_JDBC_VERSION=1.5.6.0
+ARG ENDPOINT_VERSION=0.0.5
+ARG FAOSTAT_VERSION=0.0.2
+ARG DUCKDB_JDBC_VERSION=2.0.1.0
 
 FROM debian:bookworm-slim AS extraction-tools
 RUN apt-get update \

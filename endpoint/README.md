@@ -41,7 +41,7 @@ Precedence: command line, `.env`, environment, then `build.conf` defaults.
 
 ```sh
 make build DATABASE_REPOSITORY=/path/to/m2
-make build VERSION=0.0.2 DATABASE_VERSION=0.0.1
+make build VERSION=0.0.5 DATABASE_VERSION=0.0.2
 ```
 
 | Variable | Default / purpose |
@@ -51,8 +51,8 @@ make build VERSION=0.0.2 DATABASE_VERSION=0.0.1
 | `M2_SETTINGS` | `~/.m2/settings.xml` |
 | `M2_SECURITY` | `~/.m2/settings-security.xml` |
 | `DATA_REPOSITORY_URL` | `https://maven.inf-ai.duckdns.org/releases` |
-| `VERSION` / `DATABASE_VERSION` | Independent endpoint/database versions; `0.0.4` / `0.0.1` |
-| `DUCKDB_JDBC_VERSION` | `1.5.6.0`; keep compatible with the database |
+| `VERSION` / `DATABASE_VERSION` | Independent endpoint/database versions; `0.0.5` / `0.0.2` |
+| `DUCKDB_JDBC_VERSION` | `2.0.1.0`; keep compatible with the database |
 | `REPOSITORY` | `ghcr.io/provider-project/sparql-faostat-ontop` |
 | `IMAGE` | `$(REPOSITORY):$(VERSION)` |
 | `PORT` | `8081` |
@@ -77,10 +77,10 @@ even a file repository needs an initial normal resolution.
 
 ```sh
 make login GHCR_USER=YOUR_GITHUB_USERNAME
-make publish VERSION=0.0.2 DATABASE_VERSION=0.0.1
+make publish VERSION=0.0.5 DATABASE_VERSION=0.0.2
 ```
 
-`publish` first checks the exact remote `IMAGE`. An existing tag stops publication
+`publish` first checks the exact remote `IMAGE`. By default, an existing tag stops publication
 with instructions to change `VERSION` in `build.conf` or pass `VERSION=...`.
 Authentication/network errors also stop it; only an explicit missing manifest
 allows building and pushing. This is best-effort: a concurrent publisher can

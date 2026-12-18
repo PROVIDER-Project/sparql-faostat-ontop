@@ -11,7 +11,7 @@
   </parent>
   <groupId>org.aksw.data.faostat</groupId>
   <artifactId>faostat-qcl-2025-duckdb</artifactId>
-  <version>0.0.1</version>
+  <version>0.0.2</version>
   <packaging>pom</packaging>
 
   <name>PROVIDER - FAOSTAT QCL 2025 preloaded DuckDB</name>
@@ -115,7 +115,7 @@
     <geography.version>1</geography.version>
 
     <!-- Match Compose/JDBC; upgrading the database engine is a separate change. -->
-    <duckdb.image>aksw/duckdb-shell:1.5.6</duckdb.image>
+    <duckdb.image>ghcr.io/provider-project/duckdb-shell:2.0.1</duckdb.image>
     <generator.timeout>1800000</generator.timeout>
     <compressor.base.image>debian:bookworm-slim</compressor.base.image>
     <compressor.image>compress-${project.artifactId}:${project.version}</compressor.image>

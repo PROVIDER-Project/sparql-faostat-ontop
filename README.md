@@ -43,11 +43,11 @@ Choose a new database version in `database/pom.xml` before publishing a new immu
 mvn -f database/pom.xml deploy \
   -DaltDeploymentRepository=aksw-data-releases::https://maven.inf-ai.duckdns.org/releases
 make -C endpoint login GHCR_USER=YOUR_GITHUB_USERNAME
-make -C endpoint publish VERSION=0.0.2 DATABASE_VERSION=0.0.1
+make -C endpoint publish VERSION=0.0.5 DATABASE_VERSION=0.0.2
 ```
 
 The current database coordinates are
-`org.aksw.data.faostat:faostat-qcl-2025-duckdb:duckdb.zst:0.0.1`.
+`org.aksw.data.faostat:faostat-qcl-2025-duckdb:duckdb.zst:0.0.2`.
 Maven publication uses credentials from `settings.xml`; GHCR uses Docker login.
 Building an endpoint locally does not publish it.
 
