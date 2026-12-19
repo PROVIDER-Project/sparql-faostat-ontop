@@ -47,7 +47,7 @@ make build VERSION=0.0.5 DATABASE_VERSION=0.0.2
 | Variable | Default / purpose |
 | --- | --- |
 | `DATABASE_REPOSITORY` | `../database/target/m2`; set empty to disable |
-| `M2_DIR` | `.cache/maven`; contains the writable `repository/` cache |
+| `M2_DIR` | `target/maven-cache`; contains the writable `repository/` cache |
 | `M2_SETTINGS` | `~/.m2/settings.xml` |
 | `M2_SECURITY` | `~/.m2/settings-security.xml` |
 | `DATA_REPOSITORY_URL` | `https://maven.inf-ai.duckdns.org/releases` |
@@ -121,10 +121,12 @@ layers. File timestamps are normalized during resolution/extraction. An initial
 migration can still upload new layers; subsequent pushes to the same repository
 reuse matching blobs already present there.
 
-Maven downloads live in `.cache/maven/repository`; staged files live in
+Maven downloads live in `target/maven-cache/repository`; staged files live in
 `target/artifacts`. Docker manages image layers and its build cache separately.
 Cleaning the database project removes its publication folder, but leaves the
-endpoint cache intact. Avoid concurrent builds sharing an output folder.
+endpoint cache intact; resolution compares checksums against it, so an artifact
+rebuilt under unchanged coordinates is detected and re-resolved instead of
+silently reused. Avoid concurrent builds sharing an output folder.
 
 For Kubernetes, use the sibling [Ontop Helm chart](../../helm-charts/charts/ontop/README.md)
 and select the published image tag or digest.

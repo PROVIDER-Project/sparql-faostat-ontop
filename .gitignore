@@ -13,6 +13,3 @@ target/
 
 # Local build configuration (may contain machine-specific paths)
 /endpoint/.env
-
-# Project-local Maven downloads
-/endpoint/.cache/
